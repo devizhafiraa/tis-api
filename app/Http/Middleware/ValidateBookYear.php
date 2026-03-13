@@ -1,21 +1,28 @@
+<?php
+
+namespace App\Http\Middleware;
+
 use Closure;
 
-public function handle($request, Closure $next)
+class ValidateBookYear
 {
+    /**
+     * Handle an incoming request.
+     */
+    public function handle($request, Closure $next)
+    {
+        // ambil parameter year dari URL atau query
+        $year = $request->year ?? $request->input('year');
 
-    $year = $request->year;
-
-    if($year){
-
-        if($year < 1900 || $year > date('Y')){
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Invalid book year'
-            ], 400);
+        if ($year) {
+            if ($year < 1900 || $year > date('Y')) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Invalid book year'
+                ], 400);
+            }
         }
 
+        return $next($request);
     }
-
-    return $next($request);
-
 }
